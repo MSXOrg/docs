@@ -57,17 +57,17 @@ Agents need feedback and a way to process it. Workflow stages evolve as lessons 
 Every change starts with context before code:
 
 ```text
-Intention of change → Update documentation → Update README → Update tests → Update code
+Intention of change → Check affected context → Update contracts and tests when needed → Update code
 ```
 
-The README and the documentation are the **specification**. Tests validate the intended interface. A change needs documented context before implementation so people and agents know the contract.
+The README and the documentation are the **specification**. Tests validate the intended interface. Read the affected context before implementation so people and agents know the contract. Update it before changing the contract.
 
 This means:
 
 - A new feature starts as a documented intent (issue, README update, or docs change) before any code is written.
-- Tests are written or updated to assert the interface the documentation describes — before the implementation exists.
-- A refactor updates the relevant documentation **first**, then the tests, then the code follows to match.
-- If the docs and the code disagree, the docs are wrong — fix the docs, fix the tests, then fix the code to match.
+- Write or update tests before changing behavior when they do not already express the intended contract.
+- A refactor preserves documented behavior. Update documentation and tests only where they are affected.
+- When documentation, tests, and code disagree, establish the [intended contract](Engineering-Practices.md#intent-is-the-source-of-truth). Correct the mismatched artifacts and preserve those that are already correct.
 
 Agents use documented context to guide changes. Correct, complete context gives them the intended contract before they build.
 

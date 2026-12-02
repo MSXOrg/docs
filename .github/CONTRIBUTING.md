@@ -7,7 +7,9 @@ title and description according to
 [PR Format](https://msxorg.github.io/docs/Ways-of-Working/PR-Format/).
 
 Fix a small problem when it is directly in scope.
-Register a larger or unrelated problem as an issue in the repository that owns it.
+Use the [Working Agreement](../src/docs/Ways-of-Working/Working-Agreement.md)
+for shared task behavior and follow-up authorization.
+Propose unrelated work without adding it to the current change.
 
 ## Making a change
 
@@ -16,13 +18,15 @@ Register a larger or unrelated problem as an issue in the repository that owns i
    [Branching and Merging](https://msxorg.github.io/docs/Ways-of-Working/Branching-and-Merging/)
    defines.
 2. Edit the relevant pages under `src/docs/`. Follow the authoring conventions below.
+   Commit and push the first coherent checkpoint, then open an early draft pull request.
+   Continue the change and its validation in that draft.
 3. If you add or rename a page, regenerate the indexes:
 
    ```pwsh
    pwsh .github/scripts/Update-DocumentationIndex.ps1
    ```
 
-4. Validate links before you open a pull request.
+4. Validate links at relevant checkpoints and before requesting review.
    The first script resolves relative links and anchors from the checkout.
    The second resolves links into other MSX repositories over the network:
 
@@ -47,7 +51,7 @@ Register a larger or unrelated problem as an issue in the repository that owns i
 
 6. If you need to inspect the rendered result, preview the site. See
    [Building and previewing locally](#building-and-previewing-locally).
-7. Open the pull request as a draft and follow the
+7. Complete the automated review loop and readiness gate in the
    [Contribution Workflow](https://msxorg.github.io/docs/Ways-of-Working/Contribution-Workflow/).
 
 ## Pull request format

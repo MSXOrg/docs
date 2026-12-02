@@ -9,7 +9,8 @@ This workflow takes a change from a topic branch to a review-ready pull request.
 The author completes Copilot review on a **draft** before requesting human review.
 
 This procedure applies to a repository-delivery Task or Bug.
-It follows [Issue Lifecycle](Issues/Process/Lifecycle.md), [PR Format](PR-Format.md),
+Shared task scope, behavior, and authority follow the [Working Agreement](Working-Agreement.md).
+The procedure follows [Issue Lifecycle](Issues/Process/Lifecycle.md), [PR Format](PR-Format.md),
 [Branching and Merging](Branching-and-Merging.md), and [Review Etiquette](Review-Etiquette.md).
 Epic and PBI aggregates remain in planning and coordination; they do not enter this flow.
 
@@ -17,24 +18,25 @@ Epic and PBI aggregates remain in planning and coordination; they do not enter t
 
 ```mermaid
 flowchart TD
-    A[Branch and implement] --> B[Open PR as draft]
-    B --> C[Request Copilot review]
+    A[Branch and initial checkpoint] --> B[Open early draft PR]
+    B --> C[Implement, verify and request Copilot review]
     C --> D{New comments?}
     D -- in scope --> E[Fix in this PR]
-    D -- out of scope --> F[File an issue]
+    D -- out of scope --> F[Route follow-up]
     E --> C
     F --> C
     D -- none --> G[Mark ready for review]
-    G --> AM[Enable auto-merge]
+    G --> AM[Enable authorized GitHub auto-merge]
     AM --> H[Human review]
     H --> M[Auto-merge lands it on approval + green checks]
 ```
 
-1. **Branch and implement.** Implement one ready, unblocked Task or Bug on a
+1. **Branch and create an initial checkpoint.** Start one ready, unblocked Task or Bug on a
    `<type>/<issue>-<description>` branch. Keep per-change implementation detail in
    that delivery issue and the pull request, not in the spec, design, or parent
    aggregate.
-2. **Open the pull request as a draft.** By default, an AI agent drafts and
+2. **Open the pull request early as a draft.** Push the initial coherent checkpoint.
+   Continue implementation and verification in the draft. By default, an AI agent drafts and
    updates the title and description from the evidence required by
    [PR Format](PR-Format.md). A person can write or update them manually when
    needed and follows the same format. Use a draft to run CI and iterate before
@@ -48,8 +50,8 @@ flowchart TD
    decision block and `release:*` labels with its effective configuration. If it
    does not, omit both. Then confirm the
    [Definition of Ready for Review](Definition-of-Ready-and-Done.md#definition-of-ready-for-review).
-5. **Enable auto-merge** so the change merges automatically when human review
-   approves it and all required checks pass. Human reviewers then assess the change.
+5. **Enable GitHub auto-merge when merging is authorized** so the change merges
+   after human approval and all required checks pass. Human reviewers then assess the change.
 
 ## Why draft first
 
@@ -87,21 +89,22 @@ Copilot reviews the complete diff again each round, so a genuine false positive 
 Do not change correct code to silence it.
 Dismiss it with a reason and treat the loop as converged on substance.
 
-## Triage: fix in scope, file an issue for the rest
+## Triage: fix in scope, propose the rest
 
 For each piece of feedback, decide:
 
 - **In scope** — it concerns the change under review. Address it in this pull
   request and push; the next round re-checks it.
 - **Out of scope** — it identifies a pre-existing gap or an adjacent improvement.
-  Route a follow-up through the [Issue Hierarchy](Issues/Types/Hierarchy.md) and
-  reference it; do not grow the pull request to cover it.
+  Apply the [shared follow-up rule](Working-Agreement.md#follow-up-work).
+  Use the [Issue Hierarchy](Issues/Types/Hierarchy.md) when issue creation is authorized.
+  Link the issue or report the unfiled proposal; do not grow the pull request to cover it.
 - **Not actionable** — a false positive, or a matter of taste you disagree with.
   Reply with the reason and resolve the thread; a documented dismissal counts as
   handled ([Review Etiquette](Review-Etiquette.md)).
 
-Separate follow-up issues keep the pull request within its delivery scope and
-retain a record of each gap.
+Follow-up records retain each finding without expanding the delivery scope.
+They do not waive an unmet acceptance criterion or a required gate.
 
 ## Marking ready
 
@@ -117,7 +120,7 @@ Readiness depends on the gate, not on who verifies it.
 
 ## Enable auto-merge
 
-After the pull request is ready, enable auto-merge (squash).
+After the pull request is ready, enable GitHub auto-merge (squash) when merging is authorized.
 Auto-merge waits for human approval and every required branch-protection condition before it merges the change.
 These conditions include required checks, required approvals, and any other ruleset requirement.
 There is no need to wait and manually select merge. See
