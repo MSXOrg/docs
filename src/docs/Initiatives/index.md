@@ -20,7 +20,7 @@ Target-state roles and contracts are not evidence of deployed products or contro
 | [PSModule](PSModule.md) | The GitHub + PowerShell framework — reusable modules and the actions that ship them. |
 | [AzActions](AzActions.md) | Reusable building blocks for automating Azure on GitHub. |
 | [TFActions](TFActions.md) | Reusable building blocks for automating Terraform and infrastructure as code. |
-| [VS Code Extensions](VS-Code-Extensions.md) | Editor tooling that brings the MSX way of working into VS Code. |
+| [VS Code Extensions](VS-Code-Extensions.md) | Editor tools that apply the MSX ways of working in VS Code. |
 
 <!-- INDEX:END -->
 

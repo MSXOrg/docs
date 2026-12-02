@@ -21,14 +21,14 @@ A framework uses the same spec-and-design structure and documentation location a
 | Section | Description |
 | --- | --- |
 | [Release Management](release-management/index.md) | Durable version resolution, publication, recovery, withdrawal, and consumer update policy for immutable releases. |
-| [Repository Governance](repository-governance/index.md) | How every repository in an organization is classified, protected, and continuously reconciled against the controls its classification declares. |
-| [Dependency Updates](dependency-updates/index.md) | How a repository's pinned dependencies are kept current and secure through automated update pull requests. |
-| [Merge Automation](merge-automation/index.md) | How a pull request's required status checks become the machine-readable signal that drives automated approval and merge — green merges, red holds, nothing bypasses the gate. |
+| [Repository Governance](repository-governance/index.md) | Repository classification, shared controls, and continuous comparison of declared and live configuration. |
+| [Dependency Updates](dependency-updates/index.md) | Automated update pull requests keep pinned dependencies current and address known vulnerabilities. |
+| [Merge Automation](merge-automation/index.md) | Required status checks control automated approval and merge without bypassing repository gates or review requirements. |
 | [Downstream Release Propagation](downstream-release-propagation/index.md) | How producer releases reach dependents through verified upgrade pull requests or evidenced no-upgrade outcomes. |
 | [Deployment](deployment/index.md) | How a change to managed resources is approved together with its effect and deployed exactly as approved — one spec, and one design for each combination of deploying a service provider from a CI/CD platform. |
 | [VS Code Extension Framework](vscode-extension-framework/index.md) | How a VS Code extension is built, tested, versioned, packaged, and published — one GitHub-native pipeline, opt-in from a template and a single settings file. |
-| [PowerShell on GitHub](powershell-on-github/index.md) | How we make GitHub a first-class platform for PowerShell through reusable modules, actions, and capability gaps we close over time. |
-| [Agentic Development](agentic-development/index.md) | The framework for org-scoped documentation that gives agents project-specific standards and behavior. |
+| [PowerShell on GitHub](powershell-on-github/index.md) | Reusable modules, actions, and platform advocacy define the PowerShell development capability on GitHub. |
+| [Agentic Development](agentic-development/index.md) | Organization-scoped documentation for project-specific agent standards and behavior. |
 
 <!-- INDEX:END -->
 

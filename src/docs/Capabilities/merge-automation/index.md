@@ -14,7 +14,7 @@ missing. Pipeline and ruleset gates remain binding.
 
 | Page | Description |
 | --- | --- |
-| [Spec](spec.md) | Requirements for merge automation — required status checks as the signal, a ruleset that enforces them, and automation that merges on green and holds on red without bypassing the gate. |
-| [Design](design.md) | How merge automation is built — named checks and commit statuses, a ruleset that requires them, and a GitHub App that approves and merges on green or holds on red. |
+| [Spec](spec.md) | Required status checks and repository rulesets govern automated approval and merge without bypasses. |
+| [Design](design.md) | Named checks, required-check rulesets, and a GitHub App implement automated approval and merge. |
 
 <!-- INDEX:END -->

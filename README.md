@@ -27,6 +27,10 @@ Start at [`src/docs/index.md`](src/docs/index.md) or the [published root](https:
 
 Readers and agents use the same structure to find the relevant document.
 
+Start development work with the shared
+[Working Agreement](src/docs/Ways-of-Working/Working-Agreement.md).
+It defines task scope, communication, exploration, evidence, and completion for humans and agents.
+
 ## Repository layout
 
 ```text
