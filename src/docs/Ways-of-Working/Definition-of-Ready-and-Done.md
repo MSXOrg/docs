@@ -60,7 +60,7 @@ guidance resolves without repository-local copies, and needed local instructions
 or documented exceptions are preserved. Already-correct guidance does not
 require a file edit.
 
-Once every item holds, hand the change off: mark it ready for review and enable auto-merge so it lands the moment review approves and the required checks stay green. See [Branching and Merging](Branching-and-Merging.md#required-checks-and-auto-merge).
+Once every item holds, hand the change off: mark it ready for review. Use the [Working Agreement](Working-Agreement.md#repository-contributions) for Agent merge and authorized GitHub auto-merge, and [Branching and Merging](Branching-and-Merging.md#required-checks-and-auto-merge) for the merge procedure.
 
 Auto-merge waits only for requirements in the branch ruleset. These include required status checks and approvals. If the ruleset names no required status checks, approval alone can permit integration before CI completes. This violates [Required checks and auto-merge](Branching-and-Merging.md#required-checks-and-auto-merge), which requires the ruleset to enforce status checks. Add the missing status-check rule. Do not substitute manual build monitoring.
 

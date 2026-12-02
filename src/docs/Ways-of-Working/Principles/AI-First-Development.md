@@ -67,7 +67,7 @@ This means:
 - A new feature starts as a documented intent (issue, README update, or docs change) before any code is written.
 - Write or update tests before changing behavior when they do not already express the intended contract.
 - A refactor preserves documented behavior. Update documentation and tests only where they are affected.
-- When documentation, tests, and code disagree, establish the [intended contract](Engineering-Practices.md#intent-is-the-source-of-truth). Correct the mismatched artifacts and preserve those that are already correct.
+- When documentation, tests, and code disagree, apply the [diagnosis rule](Engineering-Practices.md#intent-is-the-source-of-truth). Preserve correct artifacts. Request a decision before changing a contract whose intended behavior remains unresolved.
 
 Agents use documented context to guide changes. Correct, complete context gives them the intended contract before they build.
 
