@@ -7,9 +7,16 @@ description: The baseline files and behaviors every repository must expose so it
 
 A repository is the smallest unit of ownership in the MSX ecosystem. It must explain what it is, how to contribute, how security is handled, how dependencies are kept current, and which standards govern its automation.
 
-The Repository Standard is the default for every governed repository across the MSX Enterprise, regardless of initiative, organization, or technology. It defines the baseline contract a repository must meet to be understandable, secure, and maintainable on its own.
+The Repository Standard defines the ecosystem baseline for every governed
+repository, regardless of initiative, organization, or technology.
 
-Initiative standards operate at the same altitude as the ecosystem repository standard, not beneath it. An initiative such as PSModule adds to and adjusts these defaults for its repository types rather than merely implementing them. A repository inherits every baseline rule unless its initiative explicitly changes it; where an initiative standard adds or overrides a rule, the initiative standard governs that initiative's repositories.
+An applicable **required policy** remains binding unless a documented exception
+applies under its governing rule. Initiative standards may add compatible
+requirements and make choices that the governing rule delegates. When an
+initiative standard documents a permitted change to an **overridable default**,
+the initiative value takes precedence over the ecosystem default for the
+repositories to which the change applies. See
+[Smart defaults, local overrides](Principles/Software-Design.md#smart-defaults-local-overrides).
 
 Initiative documentation owns implementation details such as exact file templates, managed-file source paths, and rollout automation.
 
@@ -230,7 +237,8 @@ Managed-file pull requests should clearly say:
 
 ## Initiative implementation guidance
 
-The central standard deliberately stops at the requirement level, and initiative standards operate at the same altitude rather than beneath it: an initiative adds to and adjusts these defaults for its repository types, and a repository inherits every rule this standard sets unless its initiative explicitly changes it. Where an initiative standard adds or overrides a rule, the initiative standard governs that initiative's repositories. Within that relationship, initiative repositories own implementation design.
+Initiative repositories own the implementation design, subject to the
+[baseline and initiative override rules](#repository-standard).
 
 An initiative should document:
 
