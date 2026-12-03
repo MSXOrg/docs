@@ -53,11 +53,11 @@ Agents use the same route to find the relevant document.
 | Section | Description |
 | --- | --- |
 | [Vision](Vision/index.md) | The mission and the philosophy of easy, fast, and safe. |
-| [Initiatives](Initiatives/index.md) | The products that make the vision real — PSModule, AzActions, TFActions, and the tools built along the way. |
-| [Ways of Working](Ways-of-Working/index.md) | How work happens across the ecosystem — for humans and agents alike. |
-| [Coding Standards](Coding-Standards/index.md) | The shared baseline every repository inherits, and the per-language standards that build on it. |
-| [Capabilities](Capabilities/index.md) | The capabilities the ecosystem builds, each documented by a spec (why and what) and a design (how and what). |
-| [Dictionary](Dictionary/index.md) | Shared vocabulary for the MSX ecosystem — the terms a reader or agent meets across these docs. |
+| [Initiatives](Initiatives/index.md) | Products that apply the vision: PSModule, AzActions, TFActions, and related tools. |
+| [Ways of Working](Ways-of-Working/index.md) | Shared principles, processes, and conventions for MSX contributors and agents. |
+| [Coding Standards](Coding-Standards/index.md) | Shared coding rules and language-specific standards for every MSX repository. |
+| [Capabilities](Capabilities/index.md) | Each MSX capability has a spec for its requirements and a design for its implementation. |
+| [Dictionary](Dictionary/index.md) | Shared terms and definitions for the MSX ecosystem. |
 
 <!-- INDEX:END -->
 
@@ -73,4 +73,5 @@ The same pages serve people and agents. People read the documentation to underst
 Agents read it as context before they act. There is no separate "agent manual".
 Each page describes the supported contract and changes in place as that contract evolves.
 
-Start with the [Vision](Vision/index.md), or go directly to the [Ways of Working](Ways-of-Working/index.md).
+Start development work with the [Working Agreement](Ways-of-Working/Working-Agreement.md).
+Use the [Vision](Vision/index.md) for purpose and the [Ways of Working](Ways-of-Working/index.md) for the applicable process.

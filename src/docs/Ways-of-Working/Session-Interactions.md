@@ -9,6 +9,11 @@ Session interactions provide repeatable procedures to record a tangent, prepare 
 An **interaction** is a recognized phrase bound to one documented procedure.
 That procedure defines the result for every runtime and operator, whether human or agent.
 
+An explicit interaction request selects its documented operation within the authorized scope.
+It grants no tool permissions and removes no required confirmation.
+Apply the [shared follow-up rule](Working-Agreement.md#follow-up-work) before creating issues.
+If a required write is not authorized, preserve a proposal and report the incomplete operation.
+
 ## An interaction is a phrase bound to a procedure
 
 An interaction MUST be a short natural phrase, and it MUST resolve to a procedure defined in
@@ -60,8 +65,8 @@ Ending the session can lose that context.
 
 Wrap-up is a **scan**, not a summary.
 It records each untracked item in its owning artifact; a summary alone does not meet that requirement.
-If a problem is too large to fix in scope, create an issue in its owning repository.
-Do not retain it only in the session.
+If a problem is too large to fix in scope, use the authorized follow-up route above.
+A required durable record remains incomplete until it is saved.
 
 ### Park
 

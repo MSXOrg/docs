@@ -176,7 +176,8 @@ Do not change a linter config to make a warning disappear unless the written sta
 
 Humans and agents must read the same standards. Do not create a separate hidden agent process that contradicts the public docs.
 
-Agent files are allowed when they point to, summarize, or operationalize the central standard. They must not become a second source of truth.
+Agent files point to central standards instead of summarizing or copying them.
+Runtime-specific configuration supplies mechanics, not a second process.
 
 The repository-level entry point is `AGENTS.md`, as defined by [Agentic Development](../Capabilities/agentic-development/design.md#client-behavior). A repository also carries a route file for each client that reads a different filename. A route contains a pointer to the router and, at most, genuinely runtime-specific configuration. It never duplicates a standard or workflow. The same limit applies to organization-level instruction settings from agent vendors. Use them for organization-wide preferences, never as a second copy of a standard.
 

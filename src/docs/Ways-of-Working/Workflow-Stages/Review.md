@@ -45,7 +45,7 @@ For documentation and design, verify the shared [completion evidence gate](../De
 
 ### 4. Post the review
 
-Use severity prefixes per [Review Etiquette](../Review-Etiquette.md): `Blocking:`, `Question:`, `Suggestion:`, `Nit:`. Out-of-scope suggestions become new issues, not blocking comments.
+Use severity prefixes per [Review Etiquette](../Review-Etiquette.md): `Blocking:`, `Question:`, `Suggestion:`, `Nit:`. Out-of-scope suggestions use its [follow-up route](../Review-Etiquette.md#stay-in-scope); they do not expand the pull request.
 
 ### 5. Approve
 
@@ -54,7 +54,7 @@ Approve only after the blocking concerns are resolved. The approving identity mu
 ## Operating rules
 
 1. Read the issue first; review against it.
-2. Stay in the pull request's scope — beyond-issue suggestions are filed as new issues.
+2. Stay in the pull request's scope; report out-of-scope proposals through the follow-up route.
 3. One concern per comment.
 4. Apply repo standards; linter rules win where a standard is silent.
 5. Security is non-negotiable.

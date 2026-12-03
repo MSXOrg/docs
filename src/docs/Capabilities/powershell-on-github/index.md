@@ -15,6 +15,6 @@ copies.
 | Page | Description |
 | --- | --- |
 | [Spec](spec.md) | Requirements and boundaries for PowerShell parity on GitHub using reusable modules, actions, and platform advocacy. |
-| [Design](design.md) | Architecture and implementation model for making GitHub PowerShell-native through modules, actions, and gap-closing workflows. |
+| [Design](design.md) | Reusable modules, actions, and the Process-PSModule framework implement PowerShell capability requirements on GitHub. |
 
 <!-- INDEX:END -->

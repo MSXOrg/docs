@@ -53,7 +53,13 @@ Shared guidance, every README, and every specification follow these evergreen ru
 
 The documented intent is the source of truth for what the system is meant to be. It is recorded in default-branch specs and docs, and in issue descriptions. Implementation represents that intent. Running code shows actual behavior, not necessarily desired behavior.
 
-Either intent or implementation can be wrong. When they disagree, **diagnose it** rather than assuming which is correct. If the intent is wrong, correct the doc, spec, or issue. If the implementation is wrong, correct the code. Reconcile the mismatch instead of silently trusting the code or rewriting the intent to match it.
+Either intent or implementation can be wrong. When they disagree, **diagnose it** rather than assuming which is correct.
+
+- **Valid intent, wrong implementation:** fix the code. Add focused regression coverage when it is missing.
+- **Wrong intent:** confirm the corrected intent. Correct the owning document, specification, or issue before updating affected tests and code.
+- **Unresolved mismatch:** collect evidence and request a decision before changing the disputed contract. State what remains unknown.
+
+Preserve correct documents and tests. Reconcile the mismatch instead of silently trusting the code or rewriting the intent to match it.
 
 ## Test-driven development
 

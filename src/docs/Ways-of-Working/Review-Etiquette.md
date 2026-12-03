@@ -23,7 +23,7 @@ Consider each of the following dimensions when reviewing a PR:
 
 ### Stay in scope
 
-The PR delivers one Task or Bug. Suggestions that go beyond that delivery leaf are **new issues**, not blocking review comments. File the follow-up and link it from the comment.
+The PR delivers one Task or Bug. Suggestions beyond that delivery leaf are follow-up proposals, not reasons to expand the PR. Apply the [Working Agreement's follow-up rule](Working-Agreement.md#follow-up-work). Link an existing or authorized new issue; otherwise report the unfiled proposal. An unmet acceptance criterion or required gate remains blocking.
 
 ### One concern per comment
 
@@ -68,17 +68,17 @@ Read both carefully; do not dismiss comments in bulk.
 ### Reply before resolving
 
 Every resolved thread has a reply that explains the action.
-State what was fixed, why a finding was dismissed, or which issue owns the follow-up.
+State what was fixed, why a finding was dismissed, which issue owns the follow-up, or why a proposal remains unfiled.
 Do not resolve threads in bulk without replies.
 
 ### Forward progress over discussion
 
-A valid concern that needs deep design discussion becomes a follow-up issue and a resolved thread, not an open thread that blocks the PR. Open threads are blockers — minimize them.
+Move an independent, nonblocking design question to the [follow-up route](#stay-in-scope). A required decision or unmet gate stays open until it is resolved.
 
 ### Don't expand the PR
 
 An out-of-scope suggestion remains out of scope.
-Reply, file the follow-up issue, link it, and resolve the thread.
+Reply with the follow-up issue or the unfiled proposal, then resolve the nonblocking thread.
 Do not include the suggestion only to satisfy the reviewer.
 
 ### Propagate fixes
@@ -111,7 +111,7 @@ When the Reviewer and Responder genuinely disagree:
 
 1. Re-state the disagreement plainly in the thread.
 2. Reference the relevant doc, decision, or principle.
-3. If the disagreement remains, escalate to a human maintainer or file a discussion issue.
+3. If the disagreement remains, escalate to a human maintainer or propose a discussion issue.
    Do not repeat the same discussion in the thread.
 
 ### Converge, don't diverge

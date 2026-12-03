@@ -114,18 +114,18 @@ Each cycle requires correct, complete context. The **context bundle** contains:
 - The constraints, non-goals, and dependencies that bound the solution.
 - Pointers to the code, standards, and prior decisions that already apply — read in layers, local context before central standards ([Agentic Development](../Capabilities/agentic-development/index.md)).
 
-This makes [context-first development](Principles/AI-First-Development.md#context-first-development) operational. Create context in specs, issues, and ADRs before the cycle. Incomplete context can lead to incorrect results and wasted work. Update a standard or instruction when evidence shows it is wrong or reveals a better approach (see [The instructions evolve too](#the-instructions-evolve-too)).
+This makes [context-first development](Principles/AI-First-Development.md#context-first-development) operational. Create context in specs, issues, and ADRs before the cycle. Incomplete context can lead to incorrect results and wasted work. Propose a correction when evidence shows that a standard or instruction is wrong or reveals a better approach (see [The instructions evolve too](#the-instructions-evolve-too)).
 
 ## The instructions evolve too
 
 Durable, reusable instructions follow the same engineering practices as code. This includes standards, guides, stored prompts, skills, and agent files. Source control, testing and verification, pull requests, review, and acceptance apply through the [Contribution Workflow](Contribution-Workflow.md). One-off chat requests are outside these source-control and pull-request requirements.
 
 > [!IMPORTANT]
-> Self-directed update is a standing directive, not an optional courtesy. A person or agent that learns something or finds an incorrect instruction starts a proposed correction immediately. Do not leave the correction for someone else. Starting a correction does not bypass verification, review, or acceptance. The next cycle uses the accepted correction. A cycle that cannot improve its instructions cannot evolve.
+> Record evidence of an incorrect instruction or a useful improvement promptly. Apply the [Working Agreement's follow-up rule](Working-Agreement.md#follow-up-work) to determine whether the correction belongs in the current task or needs separate authorization. Verification, review, and acceptance remain required. The next cycle uses the accepted correction.
 
-These instructions provide context for each cycle (see [How the loop is driven](#how-the-loop-is-driven)). A weak instruction can misdirect every reader. Correct instructions when they are wrong and refine them when evidence identifies a better approach. This maintenance is part of the work. It applies [self-improving agents](Principles/AI-First-Development.md#self-improving-agents) to the instructions themselves.
+These instructions provide context for each cycle (see [How the loop is driven](#how-the-loop-is-driven)). A weak instruction can misdirect every reader. Correct instructions when they are wrong and refine them when evidence identifies a better approach. Follow the agreed scope and authorization for each correction. This applies [self-improving agents](Principles/AI-First-Development.md#self-improving-agents) to the instructions themselves.
 
-When a cycle exposes an incorrect instruction or a better way of working, propose the correction as its own small change. Its pull request must be reviewed, approved, and merged through the same [decision point](Principles/AI-First-Development.md#decision-before-change). Only then does the correction become accepted guidance. Relevant signals include:
+Keep each authorized correction small. Its pull request must be reviewed, approved, and merged through the same [decision point](Principles/AI-First-Development.md#decision-before-change). Only then does the correction become accepted guidance. Relevant signals include:
 
 - An agent needs the same clarification twice, or a `[NEEDS CLARIFICATION]` marker keeps recurring.
 - A review comment teaches a rule that is not written down yet.

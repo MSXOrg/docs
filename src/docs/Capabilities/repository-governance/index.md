@@ -18,6 +18,6 @@ the controls its type requires.
 | --- | --- |
 | [Spec](spec.md) | Requirements for repository governance — classification-driven protection, a common baseline for every governed repository, explicit exemption, and continuous reconciliation. |
 | [Design](design.md) | How repository governance is built — a multi-select type property, organization rulesets selected by type, and continuous drift detection with graded reconciliation. |
-| [Repository Types](design-types.md) | The repository type catalogue — the branch-model types, the layering types, the exemption type, and the rules by which they compose. |
+| [Repository Types](design-types.md) | The repository type catalog, including branch models, layering types, exemption, and composition rules. |
 
 <!-- INDEX:END -->

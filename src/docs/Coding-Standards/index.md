@@ -53,7 +53,7 @@ The baseline pages apply to all code and come first. The per-language standards 
 | [PowerShell](PowerShell/index.md) | Cross-platform PowerShell 7 — the conventions shared by every script, function, and class, with per-construct standards below. |
 | [Terraform](Terraform.md) | Stack layout, version pinning, state and secrets, and the fmt/validate/tflint toolchain. |
 | [TypeScript](TypeScript.md) | ES modules, strict-mode typing, pinned dependencies, and the Prettier/ESLint/Vitest toolchain for Node tooling and VS Code extensions. |
-| [YAML](YAML.md) | One file extension, yamllint locally and in CI, narrowly scoped suppressions, and actionlint on top for workflow files. |
+| [YAML](YAML.md) | One file extension, yamllint locally and in CI, narrowly scoped suppressions, and actionlint for workflow files. |
 
 <!-- INDEX:END -->
 

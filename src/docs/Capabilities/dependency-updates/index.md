@@ -16,6 +16,6 @@ release path.
 | Page | Description |
 | --- | --- |
 | [Spec](spec.md) | Requirements for dependency updates — pinned dependencies kept current and secure through reviewed, released update pull requests. |
-| [Design](design.md) | How dependency updates are handled — automated update pull requests, coverage, cooldown, security updates, and review. |
+| [Design](design.md) | Automated update pull requests use manifest coverage, cooldown, security updates, and repository review controls. |
 
 <!-- INDEX:END -->

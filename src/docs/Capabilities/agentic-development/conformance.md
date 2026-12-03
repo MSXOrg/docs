@@ -23,7 +23,7 @@ A conformant repository MUST provide all of the following.
 | **Client routes** | Every supported runtime's expected instruction path exists and resolves to the router, carrying no content of its own ([client behavior](design.md#client-behavior)) |
 | **Canonical coordinates** | The router names the organization's canonical documentation location, so context is reachable without prior knowledge |
 | **Freshness** | Canonical context is synchronized at the start of every session, in every runtime ([context freshness](design.md#context-freshness)) |
-| **Precedence** | The router states that local files never override a standard |
+| **Precedence** | Repository guidance respects the [canonical conflict precedence](design.md#pointer-files); the router reaches that guidance without copying it |
 
 Each baseline item supports context discovery. The baseline does not assess the quality of
 the repository's documentation.

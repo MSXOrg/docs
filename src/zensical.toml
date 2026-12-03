@@ -25,6 +25,7 @@ nav = [
   ]},
   {"Ways of Working" = [
     "Ways-of-Working/index.md",
+    {"Working Agreement" = "Ways-of-Working/Working-Agreement.md"},
     {"Workflow" = [
       "Ways-of-Working/Workflow.md",
       "Ways-of-Working/Workflow-Stages/index.md",

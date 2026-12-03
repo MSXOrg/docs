@@ -152,8 +152,6 @@ Read in this order:
 
 Clone each linked repository locally, keep its configuration local to that
 clone, and update it before reading it.
-
-Read nearest first. A local file never overrides a standard.
 ```
 
 A router lists only destinations that exist. The example does not require that layout. When no local guide is needed, replace that entry with a link to the inherited organization default. If the repository has no documentation, omit that entry. A standards repository omits the duplicate entry when its local and organization documentation use the same tree. The router uses each path or source link literally.
