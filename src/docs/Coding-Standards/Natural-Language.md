@@ -64,18 +64,16 @@ Use American spelling and vocabulary in all new and changed English prose, inclu
 
 Do not edit unrelated text only to change spelling. Update nearby text when you are already editing it, and keep new pages internally consistent.
 
-## Write for the next reader
-
-Assume the reader has competence but no local context. The reader may be a human contributor, a maintainer reviewing a PR, or an agent resolving task context.
-
-- Lead with the point.
-- State one idea per paragraph.
-- Prefer concrete nouns and active verbs.
-- Use examples when they shorten the explanation.
-- Link to canonical docs instead of restating them.
-- Remove words that do not change meaning.
-
 ## Be direct and specific
+
+Use short sentences with a clear subject and consistent terms. Prefer concrete nouns and active verbs.
+State rules and contracts as declarations. Write procedure steps as commands.
+State necessary prohibitions directly.
+
+These two forms express the same [protected-branch rule](../Ways-of-Working/Branching-and-Merging.md#pull-requests-only):
+
+- **Rule:** Changes to protected branches require a pull request.
+- **Procedure:** Open a pull request for a change to a protected branch. Do not push directly to that branch.
 
 Prefer specific, observable language over vague intent.
 
@@ -87,27 +85,19 @@ Prefer specific, observable language over vague intent.
 
 Use **MUST**, **SHOULD**, and **MAY** only when a sentence is intentionally normative. If a rule is optional, say what trade-off decides it.
 
-## Keep pages small
+## Use inclusive, impersonal language
 
-Each natural-language page has one responsibility. If a page grows into several concepts, split it and add links from the nearest index.
+Use language that keeps focus on the work.
 
-A good page:
-
-- has one primary concept;
-- starts with the current rule or model;
-- links outward instead of duplicating context;
-- can be read as a single, focused page;
-- gives agents enough context to act correctly.
+- Prefer `the user`, `the contributor`, `the maintainer`, or `the agent` when a role matters.
+- Use `you` in guides and instructions when it makes action clearer.
+- Avoid blame language. Say what failed and what fixes it.
+- Avoid idioms that are hard to translate or parse literally.
 
 ## Write evergreen prose
 
-State the supported contract rather than the sequence of changes.
-
-- Use present tense.
-- Do not include changelog language in the body.
-- Do not write "currently", "new", or "recently" unless time is the subject.
-- Remove warnings for conditions that no longer apply.
-- Keep the sequence of changes in Git history and pull requests.
+Follow [Evergreen and evolutionary](../Ways-of-Working/Documentation-Model.md#evergreen-and-evolutionary)
+for the boundary between the intended contract and delivery records.
 
 Good:
 
@@ -116,6 +106,21 @@ Good:
 Avoid:
 
 > We recently moved organization-wide standards into the docs repository.
+
+## Write for the next reader
+
+Assume the reader has competence but no local context. The reader may be a human contributor, a maintainer reviewing a PR, or an agent resolving task context.
+
+- Lead with the point.
+- State one idea per paragraph.
+- Use examples when they shorten the explanation.
+- Remove words that do not change meaning.
+
+## Keep pages small
+
+Follow [subject-focused content](../Ways-of-Working/Documentation-Model.md#subject-focused-content)
+and [concise by default](../Ways-of-Working/Documentation-Model.md#concise-by-default) for page scope and reuse.
+If a page has more than one primary purpose, split it and add links from the nearest index.
 
 ## Make agent-facing text executable
 
@@ -137,15 +142,6 @@ Avoid:
 ```markdown
 Understand the project and follow the right process.
 ```
-
-## Use inclusive, impersonal language
-
-Use language that keeps focus on the work.
-
-- Prefer `the user`, `the contributor`, `the maintainer`, or `the agent` when a role matters.
-- Use `you` in guides and instructions when it makes action clearer.
-- Avoid blame language. Say what failed and what fixes it.
-- Avoid idioms that are hard to translate or parse literally.
 
 ## Error messages and warnings
 

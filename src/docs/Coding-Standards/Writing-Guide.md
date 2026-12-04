@@ -23,6 +23,12 @@ STE targets technical documentation. MSX also applies its clarity principles to 
 
 Preserve technical meaning, exact identifiers, native syntax, source quotations, localized audience content, and normative requirements. The standard does not replace the owning artifact's format.
 
+For durable guidance, follow these rules in order:
+
+1. [Clear language and voice](Natural-Language.md#be-direct-and-specific)
+2. [Evergreen intent](../Ways-of-Working/Documentation-Model.md#evergreen-and-evolutionary)
+3. [Focus](../Ways-of-Working/Documentation-Model.md#subject-focused-content) and [reuse](../Ways-of-Working/Documentation-Model.md#concise-by-default)
+
 ## Artifact formats
 
 | Artifact | Format owner |
@@ -36,5 +42,7 @@ Preserve technical meaning, exact identifiers, native syntax, source quotations,
 ## Verify
 
 Review technical meaning against the applicable rules and dictionary. Do not infer full STE conformance from an overview, word count, or automated approval.
+
+For changes to durable guidance, follow the [documentation and design evidence](../Ways-of-Working/Definition-of-Ready-and-Done.md#documentation-and-design-evidence) gate.
 
 If a required source is unavailable, report the gap. Do not claim verification that did not occur. Keep reference copies and extracted text local rather than republishing them.
