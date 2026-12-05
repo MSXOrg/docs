@@ -10,7 +10,7 @@ Small topic branches keep reviews focused and the history readable.
 
 ## Topic branches
 
-- Repository delivery uses short-lived branches, one per Task or Bug, each in its own [worktree](Git-Worktrees.md).
+- Repository delivery uses short-lived branches, one per Task or Bug.
   Epic and PBI aggregates do not own branches, and an operational Task has no branch.
   Create a branch from the default branch unless a different base is explicitly given.
   An agent follows the same default.

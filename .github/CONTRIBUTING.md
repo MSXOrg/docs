@@ -13,10 +13,8 @@ Propose unrelated work without adding it to the current change.
 
 ## Making a change
 
-1. Work in a dedicated [worktree](https://msxorg.github.io/docs/Ways-of-Working/Git-Worktrees/)
-   per topic branch, named `<type>/<issue>-<slug>` as
-   [Branching and Merging](https://msxorg.github.io/docs/Ways-of-Working/Branching-and-Merging/)
-   defines.
+1. Create a topic branch. Use the name format `<type>/<issue>-<slug>` from
+   [Branching and Merging](https://msxorg.github.io/docs/Ways-of-Working/Branching-and-Merging/).
 2. Edit the relevant pages under `src/docs/`. Follow the authoring conventions below.
    Commit and push the first coherent checkpoint, then open an early draft pull request.
    Continue the change and its validation in that draft.

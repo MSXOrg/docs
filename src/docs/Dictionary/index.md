@@ -88,10 +88,6 @@ The YAML block at the top of a Markdown file, delimited by `---`, carrying metad
 
 The distributed version-control system every repository in the ecosystem uses. Its content-addressed history is what makes an immutable commit SHA a usable pin.
 
-### Git Worktree
-
-A checkout of a branch in its own directory, backed by a single bare clone that every worktree shares — so several branches are checked out at once, each in its own folder. It is purely a *local development* convenience: it lets one person, a person and an agent, or several agents work on multiple issues in the same repository in parallel, with no stashing or branch-switching. It changes nothing about how a repository is built, reviewed, or shipped. See [Git Worktrees](../Ways-of-Working/Git-Worktrees.md).
-
 ### Golden Circle
 
 Simon Sinek's ordering of *why*, *how*, and *what* — start from purpose, then approach, then output. It is the shape of this site's own layering: [Vision](../Vision/index.md) and [Principles](../Ways-of-Working/Principles/index.md) before standards, standards before specifications.
