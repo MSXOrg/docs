@@ -29,7 +29,6 @@ Then use the process and standards relevant to the request.
 | [Spec-Driven Development](Spec-Driven-Development.md) | Requirements, artifact roles, and the path from a need to a delivered capability. |
 | [Spec-Driven Development Templates](Spec-Driven-Development-Templates.md) | A copyable skeleton for every spec-driven artifact — specification, feature addendum, design, implementation doc, guide, reference, research, decision record, standard, orchestration playbook, and decisions register. |
 | [Evolutionary Development](Evolutionary-Development.md) | Develop software through small experiments, explicit criteria, and feedback. |
-| [Git Worktrees](Git-Worktrees.md) | Local repository-delivery workspaces use bare clones and an independent worktree for each Task or Bug. |
 | [Session Interactions](Session-Interactions.md) | Recognized phrases that run documented session procedures, independent of the runtime, without changing the operator's authority. |
 | [Organization Standard](Organization-Standard.md) | What every initiative organization must define centrally so humans and agents share the same expectations. |
 | [Repository Standard](Repository-Standard.md) | The baseline files and behaviors every repository must expose so it is understandable, secure, and maintainable. |

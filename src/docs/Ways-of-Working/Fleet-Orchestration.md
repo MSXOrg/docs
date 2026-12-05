@@ -11,8 +11,7 @@ branch, pull request, and review loop. The campaign coordinates progress and
 makes it visible.
 
 Each repository follows the ordinary [Contribution Workflow](Contribution-Workflow.md):
-a draft, the Copilot review loop, then human review. Its branch follows
-[Git Worktrees](Git-Worktrees.md). Fleet orchestration repeats that loop across
+a draft, the Copilot review loop, then human review. Fleet orchestration repeats that loop across
 repositories and tracks the full set. It does not replace the per-repository workflow.
 
 For an upstream upgrade, each delivery follows
@@ -183,8 +182,9 @@ flowchart TD
    other local work becomes *Not needed*. Unknown provenance becomes *Blocked*.
    For an existing PR, qualify against the actual pre-upgrade consumer state, not
    its proposed references. Preserve any remaining local acceptance work.
-2. **For a needed change, branch and open a draft.** Create a worktree and branch
-   ([Git Worktrees](Git-Worktrees.md)). Open a **draft** pull request natively
+2. **For a needed change, branch and open a draft.** Create a topic branch as
+   [Branching and Merging](Branching-and-Merging.md) specifies.
+   Open a **draft** pull request natively
    linked to exactly that prefixed delivery issue, per [PR Format](PR-Format.md)
    and the target-specific linking rules above.
    The Development link carries campaign membership, so the pull request title

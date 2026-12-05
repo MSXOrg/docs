@@ -106,7 +106,7 @@ See [Documentation Model](Documentation-Model.md), [Issue Planning](Issues/Proce
 
 Execute one ready, unblocked Task or Bug. For repository delivery:
 
-1. **Branch** — create a branch (and [worktree](Git-Worktrees.md)) for the delivery leaf.
+1. **Branch** — create a topic branch for the delivery leaf.
 2. **Draft PR** — push early and open a draft pull request scoped to one Task or Bug delivery leaf. The pull request closes that leaf. Link additional fully convergent issues through the session-end issue convergence sweep. This makes progress and CI results visible from the start.
 3. **Implement** — work through the leaf's test-first implementation plan, including relevant [documentation and design evidence](Definition-of-Ready-and-Done.md#documentation-and-design-evidence). One logical change per commit. Update the issue as each plan step completes.
 4. **Test locally** — run relevant local checks. Do not push known failures to CI.
