@@ -136,22 +136,24 @@ understanding of the capability, so authors update both documents in place.
 The first draft is not fixed. The gap between the intended contract and actual
 system behavior defines the work.
 
-Completion follows the shared [documentation and design evidence](Definition-of-Ready-and-Done.md#documentation-and-design-evidence) gate.
-Update the owning artifact when the delivered result changes it.
-Keep verification and justified no-change evidence in the delivery record.
-Do not copy design or documentation into an aggregate issue.
+Follow the shared [documentation and design evidence](Definition-of-Ready-and-Done.md#documentation-and-design-evidence) gate.
+
+## Clear language and voice
+
+Follow [Natural Language](../Coding-Standards/Natural-Language.md) for language
+choice and voice.
 
 ## Evergreen and evolutionary
 
-Specs and designs are **evergreen**: they describe the supported target-state
-contract in the present tense. Authors update them in place as intent changes.
-Git history records changes. The document states the current contract.
+Durable guidance states the intended contract in the present tense.
+Update the guidance in place when that contract changes.
 
-- **Declarative and present-tense.** Each statement describes the current contract.
-- **Normative.** Requirements use MUST / SHOULD / MAY so obligations are
-  unambiguous.
-- **No status, deltas, phasing, or open questions.** Delivery plans belong in
-  issues and PRs. Release-specific changes and adoption instructions belong in release records.
+- **Normative.** Requirements use MUST / SHOULD / MAY so obligations are clear.
+- **No delivery history.** Keep work-item links, plans, progress, open questions,
+  and change history out of durable guidance. Record delivery details in issues,
+  pull requests, release records, or Git history as appropriate.
+  Use words such as "currently", "new", and "recently" only when time is the subject.
+  Remove warnings for conditions that no longer apply.
 - **Measurable success criteria.** A spec states outcomes a reader can verify —
   *"a repository list returns every repository by default, with no silent
   truncation"* — never *"the sync is fast."*
@@ -172,8 +174,9 @@ old-to-new transitions, migration instructions, and change history in the
 [release records](../Capabilities/release-management/design.md#release-notes),
 not a parallel history file or migration-guide hierarchy.
 
-A normative contract is not proof that its implementation or CI enforcement
-exists. Delivery records contain that evidence and any remaining gap.
+The intended contract does not prove that the system provides the behavior,
+that a deployment includes it, or that a check enforces it.
+Delivery records contain that evidence and identify any gaps.
 
 The release-bound PR is the single authored record. Publication preserves a
 frozen snapshot of its complete reviewed title and description for the fixed
@@ -196,9 +199,10 @@ preserves point-in-time findings. Evergreen resource docs do not replace these r
 
 ## Subject-focused content
 
-The body describes the subject, not the document. Start with the rule, procedure,
-behavior, or design that the reader needs. Remove self-description such as
-"This document explains..." and authoring notes that do not describe the subject.
+Each page has one primary purpose. Start with the rule, procedure, behavior,
+or design that the reader needs. Describe the subject, not the document.
+Remove self-description such as "This document explains..." and authoring notes
+that do not describe the subject.
 
 Keep document-maintenance metadata out of the body: bylines, document owners,
 approval status, review dates, document versions, and revision history.
@@ -206,8 +210,9 @@ Keep required navigation front matter, including `title` and `description`.
 The team that owns the subject owns its documentation. `CODEOWNERS` records that
 ownership. Git history, pull requests, and issues retain change and review records.
 
-Preserve the subject's scope, requirements, source links, mechanisms, alternatives,
-and rationale. Designs explain how the system works and why the chosen approach
+Preserve the scope, conditions, and exceptions that the reader needs.
+Keep the subject's requirements, source links, mechanisms, alternatives, and
+rationale. Designs explain how the system works and why the chosen approach
 meets its requirements. Keep operational ownership, product versions, observation
 dates, and decision status when they are facts needed to understand or use the subject.
 
@@ -218,8 +223,9 @@ and agents.
 
 - **Short and scannable.** Lead with the point. Prefer a table or a list to a
   paragraph. If a reader must scroll to find the rule, it is too long.
-- **One fact, one place.** State a fact once and link to it. Never duplicate it
-  ([DRY](Principles/Software-Design.md#dry-with-judgment)). Duplicate statements can disagree as the documentation changes.
+- **One fact, one place.** Give each shared rule or fact one authoritative source
+  within its scope. Link to it from related pages instead of repeating it
+  ([DRY](Principles/Software-Design.md#dry-with-judgment)).
 - **Delete, don't stub.** Remove a section that does not apply rather than mark it
   "N/A". Empty sections make relevant content harder to find.
 - **Close together.** Related docs share a folder near the code they describe.
