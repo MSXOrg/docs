@@ -1,15 +1,19 @@
 ---
 title: Home
-description: Shared vision, principles, and documentation for the MSX ecosystem.
+description: The Workshop Handbook brings together the principles and practices that MSX projects share.
 hide:
   - navigation
 ---
 
-# Make it **easy**, to move **fast**, in a **safe** way
+# Workshop Handbook
+
+MSX is a shared workshop for GitHub projects. The handbook collects practices that have proved useful across projects so that contributors can find and reuse them.
+
+## Make it **easy** to move **fast** in a **safe** way
 
 MSX uses these three principles to evaluate each decision, from architecture to commit messages.
 
-## Easy
+### Easy
 
 Simple systems help users, contributors, and agents make correct choices.
 Prefer clear, limited options to powerful options that are difficult to use.
@@ -18,13 +22,13 @@ Automate routine work so that people can focus on decisions that require judgmen
 Systems, tools, and workflows use safe defaults. The default requires no extra effort from the user.
 A deliberate override remains possible when necessary.
 
-## Fast
+### Fast
 
 Work proceeds in small increments, with draft PRs, small commits, and prompt reviews.
 Early delivery and frequent feedback help contributors compare intended and observed results.
 Contributors use that feedback to improve the system.
 
-## Safe
+### Safe
 
 Every decision should permit reversal. Every release should provide observable results.
 Every failure should help contributors improve the system.
