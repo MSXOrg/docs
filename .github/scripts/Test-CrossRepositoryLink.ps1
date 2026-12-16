@@ -124,6 +124,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $Root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$script:gitHubHeadingPipeline = $null
 
 function ConvertTo-GitHubSlug {
     <#
@@ -162,6 +163,100 @@ function ConvertTo-GitHubSlug {
     return ($Text.ToLowerInvariant() -replace '[^\p{L}\p{M}\p{Nd}\p{Nl}\p{Pc}\- ]', '') -replace ' ', '-'
 }
 
+function Get-GitHubHeadingPipeline {
+    <#
+        .SYNOPSIS
+        Build the Markdown pipeline for GitHub heading text.
+
+        .OUTPUTS
+        Markdig.MarkdownPipeline
+    #>
+    [CmdletBinding()]
+    param()
+
+    Add-Type -AssemblyName 'Markdig.Signed'
+    if (-not ('MSX.Docs.GitHubHeadingEmphasisParser' -as [type])) {
+        $parserSource = @'
+using Markdig.Helpers;
+using Markdig.Parsers;
+using Markdig.Parsers.Inlines;
+using Markdig.Syntax.Inlines;
+
+namespace MSX.Docs
+{
+    public sealed class GitHubHeadingEmphasisParser : EmphasisInlineParser
+    {
+        private readonly EmphasisDescriptor tilde = new EmphasisDescriptor('~', 1, 2, true);
+
+        public GitHubHeadingEmphasisParser()
+        {
+            EmphasisDescriptors.Add(tilde);
+            TryCreateEmphasisInlineList.Add((character, count) =>
+                character == '~' ? new EmphasisInline { DelimiterChar = '*', DelimiterCount = 1 } : null);
+        }
+
+        public override bool Match(InlineProcessor processor, ref StringSlice slice)
+        {
+            char character = slice.CurrentChar;
+            if (character == '~' && slice.PeekChar(1) == '~' && slice.PeekChar(2) == '~')
+            {
+                return false;
+            }
+
+            if (!base.Match(processor, ref slice))
+            {
+                return false;
+            }
+
+            if (character == '~' && processor.Inline is EmphasisDelimiterInline delimiter)
+            {
+                // GitHub consumes both delimiter runs even if their lengths differ.
+                // Normalize both to one token; literal tildes cannot affect a slug.
+                processor.Inline = new TildeDelimiter(this, tilde, delimiter.DelimiterCount)
+                {
+                    DelimiterCount = 1, Type = delimiter.Type,
+                    Span = delimiter.Span, Line = delimiter.Line, Column = delimiter.Column
+                };
+            }
+            return true;
+        }
+
+        private sealed class TildeDelimiter : EmphasisDelimiterInline
+        {
+            private readonly int originalCount;
+
+            public TildeDelimiter(InlineParser parser, EmphasisDescriptor descriptor, int originalCount)
+                : base(parser, descriptor)
+            {
+                this.originalCount = originalCount;
+            }
+
+            public override string ToLiteral() => new string('~', DelimiterCount == 0 ? 0 : originalCount);
+        }
+    }
+}
+'@
+        $compilerParameters = @{
+            # The bundled assembly can target an earlier .NET runtime than the host.
+            CompilerOptions = '/nowarn:1701,1702'
+            TypeDefinition = $parserSource
+            ReferencedAssemblies = @(
+                [Markdig.Markdown].Assembly.Location
+                'System.Collections.dll'
+                'netstandard.dll'
+            )
+        }
+        Add-Type @compilerParameters
+    }
+
+    $pipelineBuilder = [Markdig.MarkdownPipelineBuilder]::new()
+    $null = [Markdig.MarkdownExtensions]::UseAutoLinks($pipelineBuilder, $null)
+    $emphasisParser = $pipelineBuilder.InlineParsers.Where({ $_ -is [Markdig.Parsers.Inlines.EmphasisInlineParser] })[0]
+    $parserIndex = $pipelineBuilder.InlineParsers.IndexOf($emphasisParser)
+    $pipelineBuilder.InlineParsers[$parserIndex] = [MSX.Docs.GitHubHeadingEmphasisParser]::new()
+    return $pipelineBuilder.Build()
+}
+
 function Get-RenderedHeadingText {
     <#
         .SYNOPSIS
@@ -169,8 +264,8 @@ function Get-RenderedHeadingText {
 
         .DESCRIPTION
         PowerShell's bundled Markdig renderer resolves CommonMark with GitHub's
-        autolinks and strikethrough. Generic attributes remain literal. Return the
-        decoded heading text; GitHub's slug rules generate anchors separately.
+        autolinks and matching pairs of one or two strikethrough tildes. Generic
+        attributes remain literal. Return the decoded heading text for slug generation.
 
         .EXAMPLE
         Get-RenderedHeadingText -Heading 'See the [guide](x.md) for `npm ci`'
@@ -187,15 +282,10 @@ function Get-RenderedHeadingText {
         [AllowEmptyString()]
         [string] $Heading
     )
-    Add-Type -AssemblyName 'Markdig.Signed'
-    $pipelineBuilder = [Markdig.MarkdownPipelineBuilder]::new()
-    $null = [Markdig.MarkdownExtensions]::UseAutoLinks($pipelineBuilder, $null)
-    $null = [Markdig.MarkdownExtensions]::UseEmphasisExtras(
-        $pipelineBuilder,
-        [Markdig.Extensions.EmphasisExtras.EmphasisExtraOptions]::Strikethrough
-    )
-
-    $html = [Markdig.Markdown]::ToHtml("# $Heading", $pipelineBuilder.Build())
+    if ($null -eq $script:gitHubHeadingPipeline) {
+        $script:gitHubHeadingPipeline = Get-GitHubHeadingPipeline
+    }
+    $html = [Markdig.Markdown]::ToHtml("# $Heading", $script:gitHubHeadingPipeline)
     $text = $html -replace '<[^>]*>', ''
     return [System.Net.WebUtility]::HtmlDecode($text).Trim()
 }

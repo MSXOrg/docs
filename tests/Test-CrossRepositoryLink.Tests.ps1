@@ -422,6 +422,11 @@ See the [second](https://github.com/PSModule/Demo/blob/main/docs/Guide.md#duplic
             @{ Heading = '__strong__ and _emphasized_ identifiers `snake_case`'; Slug = 'strong-and-emphasized-identifiers-snake_case' }
             @{ Heading = 'foo__bar and _foo_bar_'; Slug = 'foo__bar-and-foo_bar' }
             @{ Heading = '*Use* **snake_case** with ~~old_value~~'; Slug = 'use-snake_case-with-old_value' }
+            @{ Heading = 'a ~_foo~ bar_'; Slug = 'a-_foo-bar_' }
+            @{ Heading = 'a ~_foo~~ bar_'; Slug = 'a-_foo-bar_' }
+            @{ Heading = 'a ~~~_foo~~~ bar_'; Slug = 'a-foo-bar' }
+            @{ Heading = 'a \~_foo~ bar_'; Slug = 'a-foo-bar' }
+            @{ Heading = 'a `~_foo~` bar_'; Slug = 'a-_foo-bar_' }
             @{ Heading = 'heading with an _ underscore'; Slug = 'heading-with-an-_-underscore' }
             @{ Heading = '_outer __inner__ end_'; Slug = 'outer-inner-end' }
             @{ Heading = '`__init__` and `name_`'; Slug = '__init__-and-name_' }
@@ -449,12 +454,15 @@ See [the heading](https://github.com/PSModule/Demo/blob/main/docs/Guide.md#$Slug
             $result.Output | Should -Match '1 cross-repository link\(s\) checked'
         }
 
-        It 'rejects an anchor that removes a literal underscore' {
-            $fixture = New-CrossLinkFixture -Content @'
+        It "rejects the anchor '<Slug>' that removes literal underscores from '<Heading>'" -ForEach @(
+            @{ Heading = 'snake_case and kebab-case'; Slug = 'snakecase-and-kebab-case' }
+            @{ Heading = 'a ~_foo~ bar_'; Slug = 'a-foo-bar' }
+        ) {
+            $fixture = New-CrossLinkFixture -Content @"
 # Page
 
-See [the heading](https://github.com/PSModule/Demo/blob/main/docs/Guide.md#snakecase-and-kebab-case).
-'@ -Target @{ 'PSModule/Demo/main/docs/Guide.md' = "# Guide`n`n## snake_case and kebab-case`n" }
+See [the heading](https://github.com/PSModule/Demo/blob/main/docs/Guide.md#$Slug).
+"@ -Target @{ 'PSModule/Demo/main/docs/Guide.md' = "# Guide`n`n## $Heading`n" }
 
             $result = Invoke-CrossLinkFixture -Fixture $fixture
 
