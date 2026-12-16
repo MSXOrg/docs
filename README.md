@@ -1,11 +1,13 @@
-# MSX Docs
+<a id="msx-docs"></a>
 
-This repository contains the shared **MSX** documentation for GitHub projects. The vision, principles, ways of working, and coding standards apply to each MSX organization, repository, and agent.
+# Workshop Handbook
+
+MSX is a shared workshop for GitHub projects. The **Workshop Handbook** brings together the vision, principles, ways of working, and coding standards that these projects share.
 
 Contributors, maintainers, integrators, and their agents use the published docs and plugin entry points to build and adopt MSX projects.
 
 [Zensical](https://zensical.org) builds the documentation.
-GitHub Actions publishes the site to GitHub Pages: **[msxorg.github.io/docs](https://msxorg.github.io/docs/)**.
+GitHub Actions publishes the [Workshop Handbook](https://msxorg.github.io/docs/) on GitHub Pages.
 
 ## What's inside
 

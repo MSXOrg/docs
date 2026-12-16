@@ -2,7 +2,7 @@
 # https://zensical.org/docs/setup/basics/
 
 [project]
-site_name = "MSX / Docs"
+site_name = "Workshop Handbook"
 site_url = "https://msxorg.github.io/docs/"
 docs_dir = "docs"
 repo_name = "MSXOrg/docs"
