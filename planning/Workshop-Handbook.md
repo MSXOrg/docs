@@ -1,19 +1,25 @@
 ---
 title: Workshop Handbook
-description: Planning specification for shared MSX practices, product verification, continuous delivery, and feedback.
+description: Planning specification and DevOps coverage review for Workshop Handbook v1.
 ---
 
 # Workshop Handbook
 
-**Alignment specification.** This working draft defines the intended outcomes for the Workshop Handbook. It does not replace the published standards. The [alignment Epic in MSXOrg/docs](https://github.com/MSXOrg/docs/issues/316) holds the planning brief and tracks delivery through native sub-issues and dependencies.
+**Proposed outcome: Publish Workshop Handbook v1, the MSX DevOps way of working.**
+
+The [agreed alignment specification](https://github.com/MSXOrg/docs/blob/00a8596d33559560588846260f612f26a8058f7c/planning/Workshop-Handbook.md) is the baseline for [MSXOrg/docs#316](https://github.com/MSXOrg/docs/issues/316). This working draft adds a [DevOps lifecycle](#the-msx-devops-way-of-working) and a [review of gaps in v1](#devops-coverage-for-v1). These proposals do not change the agreed requirements, the delivery backlog, or the published standards.
 
 [Business outcomes](#business-requirements) | [Stakeholder needs](#stakeholder-requirements) | [Requirements](#requirements) | [Acceptance criteria](#acceptance-criteria) | [Capture a request](#from-a-request-to-a-requirement) | [Documentation map](#documentation-map) | [Planning](#from-continuous-testing-to-continuous-planning) | [Recovery](#from-signal-to-verified-recovery) | [Examples](#examples-across-initiatives) | [Alignment](#alignment-with-published-msx-guidance)
 
 ## Purpose
 
+A team that starts or takes over a product or service needs to know what to build, how to deliver it, and how to keep it useful and reliable. The first edition should guide that team from discovery to retirement. Testing supplies evidence throughout this work.
+
 MSX products give consumers a way to state what they need. Each product demonstrates that it delivers the agreed result and continues to do so throughout its support period.
 
 ## Principles
+
+**You build it, you run it, you improve it.** The team that delivers the product remains responsible for the consumer's outcome. It supports users, restores service, learns from failures and successes, and decides when to replace or retire the product.
 
 **Test behavior, not implementation.** Use the strongest direct evidence of the result the consumer needs.
 
@@ -28,6 +34,8 @@ MSX products give consumers a way to state what they need. Each product demonstr
 **Use feedback to guide planning.** Continuous planning defines the intended outcome. Continuous testing checks whether the product delivers it. Consumers can reveal a new need even when every test passes.
 
 ## Problem
+
+A team can verify a release and still lack a way to decide which need comes first, who responds to an interruption, or when to end support. A list of practices does not tell a new maintainer what to do in these situations.
 
 A successful build says little about whether a consumer can use the product. Even a successful consumer test establishes a result only for the version, environment, and time examined. A dependency, platform, or service can change after release without a change to the product.
 
@@ -45,9 +53,11 @@ These are open-source practices for one community, not a hierarchy of approval a
 
 **Product:** A set of capabilities that meets a specific need for a customer or consumer. The product includes the software or service, its supported interfaces, and the documentation consumers need to use it.
 
-**In scope:** Standards, documentation, product verification, release decisions, monitoring of supported versions, and the use of test results, operational evidence, and consumer feedback in planning.
+**Agreed scope:** Standards, documentation, product verification, release decisions, monitoring of supported versions, and the use of test results, operational evidence, and consumer feedback in planning.
 
-**Out of scope:** Prescribing a language, test framework, hosting provider, or monitoring service. The specification does not require products to collect usage data from consumers.
+**Proposed scope for v1:** Connect the existing guidance into one way of working. Give a team enough information to discover a need, choose an outcome, design and deliver a change, operate and maintain the product, improve it, and end support. Prefer a usable path through the whole lifecycle to detailed instructions for every tool.
+
+**Out of scope:** Prescribing a language, test framework, hosting provider, or monitoring service. The specification does not require products to collect usage data from consumers. The first edition does not require a central compliance platform, a separate operations team, or automation of every decision.
 
 ### How standards pass from MSX to repositories
 
@@ -63,6 +73,59 @@ flowchart TD
 ```
 
 The arrows show the default inheritance path. Follow them upward to find the sources, then downward to apply the guidance. A product can span several independently released components. Its verification covers the interactions that consumers rely on, not just the contents of one repository.
+
+## The MSX DevOps way of working
+
+Use the existing [Workflow](https://msxorg.github.io/docs/Ways-of-Working/Workflow/) as the path through the handbook. **Continuous** means that the team repeats a practice at appropriate intervals and in response to change. The practices overlap. They are not separate approval stages, and not every decision is automatic.
+
+```mermaid
+flowchart TD
+    goals["Vision and objectives"] --> discover["Discover a consumer need"]
+    discover --> plan["Plan the next outcome"]
+    plan --> design["Define the behavior and design a small change"]
+    design --> develop["Develop and test"]
+    develop --> integrate["Review, integrate and verify"]
+    integrate -->|Correction| develop
+    integrate -->|Verified| deliver["Keep the product ready to ship"]
+    deliver -->|Release authorized| release["Make the version available"]
+    deliver -->|Deployment authorized| deploy["Apply the approved change"]
+    release --> operate["Operate and support the product"]
+    deploy --> operate
+    operate --> maintain["Maintain the product"]
+    maintain -->|Preventive work| plan
+    maintain -->|After the support transition| retire["Retire the product or version"]
+    operate -->|Interruption| restore["Restore service and verify the consumer task"]
+    restore --> feedback["Assess feedback and impact"]
+    operate -->|Service health| feedback
+    release -->|Consumer experience| feedback
+    integrate -->|Trends| feedback
+    feedback --> learn["Learn and improve"]
+    learn -->|New needs| discover
+    learn -->|Changed priorities| plan
+```
+
+**Capture, Refine, and Plan.** Start with a consumer task, an objective, or evidence of a problem. Compare the expected benefit, urgency, risk, and available capacity. State what to do now, what to defer, and what evidence would change the decision.
+
+**Build and Review.** Continuous development connects design, small experiments, behavior-based test-driven development, review, and refactoring. Integrate small changes frequently. Correct a regression in the open change. If the main branch stops working, restore it before adding unrelated changes.
+
+**Ship.** Continuous delivery keeps a verified product ready to ship. Release and production deployment are separate decisions, not two mandatory steps. One review can authorize both when it covers both effects. A package can reach a consumer without the team deploying it. A service can run a change before consumers can use it.
+
+**Operate and improve.** Record failures and missed observations promptly. Restore an interrupted service without waiting for the next planning review. Assess causes separately. Use consumer experience, recurring work, operating costs, and reliability trends to adjust priorities. Plan the transition for affected consumers before support ends.
+
+Security, privacy, compliance, quality, documentation, collaboration, and measurement apply throughout. People and agents use the same guidance. Identify the owner of each decision, what an agent can do, and what needs independent review.
+
+### Six questions for each practice
+
+MSX defines the shared outcome. The initiative describes its usual method. The product identifies its operation, limits, owner, and any local differences. Link to these sources instead of copying them.
+
+| Question | Example: maintain a reliable report service |
+| --- | --- |
+| Why do we do this? | Consumers need the report before they can complete their daily work. |
+| What result do we expect? | Consumers receive a correct report within the agreed time. |
+| Who is responsible? | The service team names the maintainer who responds and the contact for escalation. |
+| How do we normally do it? | Repeat a safe consumer task on the supported version and review the results over time. |
+| What evidence shows that it works? | Compare correct, timely results with the service objective. Show failed and missing observations separately. |
+| What happens when it does not work? | Notify the owner, assess impact, restore service, and repeat the task. Bring recurring problems to planning. |
 
 ## Business requirements
 
@@ -836,3 +899,77 @@ Use the Workshop Handbook site, one GitHub Action, and one PowerShell module for
 In an isolated environment, introduce a controlled failure, repeat it, and miss one scheduled observation. Confirm that each event is visible, repeated symptoms share one investigation, and the original operation demonstrates recovery. Compare verification time, cost, and unrelated failures with the previous process before expanding the approach.
 
 Complete the alignment when each agreed requirement has an authoritative home, all four [combined acceptance scenarios](#acceptance-criteria) have supporting evidence, and the applicable delivery work is complete. Record intentional differences separately from missing evidence. Neither a local build nor a merged documentation change proves adoption by other products.
+
+## DevOps coverage for v1
+
+The December 16, 2026 review compared the agreed specification, six product backlog items (PBIs), and 32 delivery items with the [MSX guidance at the time of review](https://github.com/MSXOrg/docs/tree/1c993677be41cfc3c81d9f8512d7aa0f4d452854/src/docs). The four acceptance cases cover inheritance, adoption of a release, recovery, and a new consumer need. A team could demonstrate all four without showing how it chooses between competing priorities, takes over a service, or retires it.
+
+Some gaps need a better route to existing guidance. Others need a decision or a procedure. For example, [Operate](https://msxorg.github.io/docs/Ways-of-Working/Workflow/#operate) assigns responsibility to the delivery team. The [DevOps Reference](https://msxorg.github.io/docs/Ways-of-Working/DevOps-Reference/) describes incident response, but the [workflow stages](https://msxorg.github.io/docs/Ways-of-Working/Workflow-Stages/) have no equivalent procedure for the maintainer who receives an alert.
+
+Use [Continuous Practices](https://msxorg.github.io/docs/Ways-of-Working/Continuous-Practices/) and the eight [DevOps Dojo capabilities](https://learn.microsoft.com/en-us/training/paths/devops-dojo-white-belt-foundation/) to check breadth. [DORA capabilities](https://dora.dev/capabilities/) and the [SRE Workbook](https://sre.google/workbook/table-of-contents/) supply examples for delivery, maintenance, and operation. They do not prescribe MSX tools or service targets.
+
+### Coverage by practice
+
+**Strong** means the agreed work explicitly addresses the main outcome. **Partial** means it addresses only part of the outcome. **Limited** means the work does not yet tell a team how to apply the practice. These ratings describe planned coverage, not implementation or compliance.
+
+| Continuous practice | Coverage | What to keep or clarify for v1 |
+| --- | --- | --- |
+| Discovery | Partial | Seek unmet needs before and after release. Test assumptions before committing to a solution. |
+| Planning | Partial | Compare feature work, maintenance, and reliability against goals and capacity. Explain what moves out when priorities change. |
+| Architecture | Limited | Evolve the design, compare alternatives, and record decisions that are difficult to reverse. |
+| Development | Limited | Connect specifications, experiments, behavior-based tests, implementation, and refactoring in small increments. |
+| Integration | Partial | Integrate frequently. Identify who restores a broken main branch and how to confirm recovery. |
+| Testing | Strong | Keep direct consumer evidence and the complete suite for every PR revision and merged result. |
+| Quality | Partial | Include maintainability, accessibility, performance, and independent review alongside functional behavior. |
+| Delivery | Strong | Keep a verified product ready to ship with matching instructions. |
+| Deployment | Deliberate alternative | Keep continuous delivery as the default. A passing build alone does not authorize production deployment. |
+| Documentation | Strong | Keep one authoritative source for each practice and usable instructions for each supported version. |
+| Security | Limited | Connect security, privacy, and supply-chain responsibilities from design through support and retirement. |
+| Compliance | Strong | Distinguish adoption, current evidence, explained differences, confirmed gaps, and unknown results. |
+| Configuration | Limited | Manage environments and infrastructure as code. Compare actual state with approved state and resolve differences. |
+| Operations | Limited | Define readiness, ownership, support coverage, escalation, incident communication, and recovery procedures. |
+| Observability | Strong | Keep queryable observations and distinguish a failed operation from a missing check. |
+| Reliability | Partial | Set objectives for critical tasks. Use them to decide when reliability work takes priority. Demonstrate recovery. |
+| Feedback | Strong | Keep both operational evidence and new consumer needs in planning, even when tests pass. |
+| Collaboration | Limited | Make responsibilities, decisions, handoffs, and independent review clear to people and agents. |
+| Improvement | Partial | Review recurring problems and repetitive work. Compare the result of an improvement with its baseline. |
+| Learning | Limited | Share lessons from experiments, incidents, and successes without assigning blame. |
+| Maintenance | Limited | Plan dependency updates, technical debt, compatibility, migration, deprecation, and retirement. |
+| AI | Partial | Define who authorizes agent actions, how reviewers evaluate results, and when an agent must stop. |
+
+### Six candidate outcomes
+
+These are proposals for discussion, not delivery assignments. Reuse the owning guidance before adding a new page.
+
+| Outcome | What a team should be able to do | Starting point |
+| --- | --- | --- |
+| Apply the MSX DevOps way of working | Take over a product, find its owners, and identify who can decide, contribute, review, and act. | [Working Agreement](https://msxorg.github.io/docs/Ways-of-Working/Working-Agreement/) and [Workflow](https://msxorg.github.io/docs/Ways-of-Working/Workflow/) |
+| Discover and plan valuable work | Validate a need and choose between competing changes. Explain the choice and when to reconsider it. | [Goal Setting](https://msxorg.github.io/docs/Ways-of-Working/Goal-Setting/) and [Planning and Delivery](https://msxorg.github.io/docs/Ways-of-Working/Principles/Planning-and-Delivery/) |
+| Design, develop, and integrate changes | Compare designs, deliver the smallest useful change, and keep the main branch working. | [Evolutionary Development](https://msxorg.github.io/docs/Ways-of-Working/Evolutionary-Development/) and [Contribution Workflow](https://msxorg.github.io/docs/Ways-of-Working/Contribution-Workflow/) |
+| Build and maintain secure products | Identify data and access responsibilities, review dependencies, and route sensitive findings through the appropriate private channel. | [Security](https://msxorg.github.io/docs/Coding-Standards/Security/) and [Dependency Updates](https://msxorg.github.io/docs/Capabilities/dependency-updates/) |
+| Operate reliable services | Decide when a service is ready, measure reliability, respond to incidents, inform consumers, and demonstrate restoration. | [Observability](https://msxorg.github.io/docs/Ways-of-Working/Observability/) and [DevOps Reference](https://msxorg.github.io/docs/Ways-of-Working/DevOps-Reference/) |
+| Maintain and retire products | Manage support periods, upgrades, compatibility, and technical debt. Help consumers move before ending support. | [Consumer Upgrades](https://msxorg.github.io/docs/Ways-of-Working/Consumer-Upgrades/) and [Release Management](https://msxorg.github.io/docs/Capabilities/release-management/) |
+
+### Where existing work could cover more
+
+| Existing outcome | Proposed extension |
+| --- | --- |
+| [Handbook and inheritance](https://github.com/MSXOrg/docs/issues/321) | Use the lifecycle to help a reader find the applicable practice and local instructions. |
+| [Specifications](https://github.com/MSXOrg/docs/issues/105) | Trace business outcomes to design decisions, operating requirements, and measurable service quality. |
+| [Product verification](https://github.com/MSXOrg/docs/issues/318) | Show how the team evaluates nonfunctional quality without turning implementation details into test expectations. |
+| [Delivery and release](https://github.com/MSXOrg/docs/issues/319) | Cover application rollout, environment promotion, stop conditions, and recovery. The [Deployment specification](https://msxorg.github.io/docs/Capabilities/deployment/spec/#scope) covers managed resources, not application releases. |
+| [Feedback and planning](https://github.com/MSXOrg/docs/issues/320) | Show how a review of an incident or repeated work leads to a measurable change in how the team works. |
+| [Adoption and assessment](https://github.com/MSXOrg/docs/issues/317) | Add a service ownership example to the existing site, action, and module evaluation. |
+
+### How to judge the first edition
+
+Use the six questions above to find gaps in the reader's path. If an existing page answers a question, link to it. If the answer depends on the product, show where the team records it. Leave deeper automation and wider adoption for later decisions.
+
+**Example for discussion: A team takes over a service**
+
+- **Given** the team can deliver one change and has a feature planned,
+- **When** reports take longer to arrive but still meet the deadline,
+- **Then** a new maintainer can find the service objective, owner, and recent observations. The team can explain whether to proceed with the feature or address the delay first.
+- **If** reports stop arriving, the maintainer can follow the recovery instructions, inform consumers, and verify the original task without waiting for a planning meeting. The team can later compare the effect of a preventive change with the earlier evidence.
+
+Use the handbook site as a service example. Demonstrate failure and recovery in isolation. For an action or a module, follow a supported consumer through an upgrade and the end of support for the old version. The same ownership principle applies without requiring every product to operate a hosted service.
