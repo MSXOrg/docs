@@ -79,10 +79,10 @@
     The exit code reports whether validation succeeds.
 
 .NOTES
-    'ConvertTo-GitHubSlug' and 'Get-RenderedHeadingText' are taken from
-    'scripts/Test-MarkdownLink.ps1' in Storhaug-ting/Kilden, where the character class
-    was compared against github-slugger across every code point. Keeping one
-    implementation of GitHub's slug rules, rather than writing a third, is deliberate.
+    'ConvertTo-GitHubSlug' originated in 'scripts/Test-MarkdownLink.ps1' in
+    Storhaug-ting/Kilden, where the character class was compared against github-slugger
+    across every code point. Heading text uses PowerShell's bundled Markdig renderer
+    with GitHub inline syntax. GitHub anchors are generated separately.
 
 .LINK
     https://msxorg.github.io/docs/Coding-Standards/Markdown/
@@ -124,6 +124,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $Root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$script:gitHubHeadingPipeline = $null
 
 function ConvertTo-GitHubSlug {
     <#
@@ -162,16 +163,109 @@ function ConvertTo-GitHubSlug {
     return ($Text.ToLowerInvariant() -replace '[^\p{L}\p{M}\p{Nd}\p{Nl}\p{Pc}\- ]', '') -replace ' ', '-'
 }
 
+function Get-GitHubHeadingPipeline {
+    <#
+        .SYNOPSIS
+        Build the Markdown pipeline for GitHub heading text.
+
+        .OUTPUTS
+        Markdig.MarkdownPipeline
+    #>
+    [CmdletBinding()]
+    param()
+
+    Add-Type -AssemblyName 'Markdig.Signed'
+    if (-not ('MSX.Docs.GitHubHeadingEmphasisParser' -as [type])) {
+        $parserSource = @'
+using Markdig.Helpers;
+using Markdig.Parsers;
+using Markdig.Parsers.Inlines;
+using Markdig.Syntax.Inlines;
+
+namespace MSX.Docs
+{
+    public sealed class GitHubHeadingEmphasisParser : EmphasisInlineParser
+    {
+        private readonly EmphasisDescriptor tilde = new EmphasisDescriptor('~', 1, 2, true);
+
+        public GitHubHeadingEmphasisParser()
+        {
+            EmphasisDescriptors.Add(tilde);
+            TryCreateEmphasisInlineList.Add((character, count) =>
+                character == '~' ? new EmphasisInline { DelimiterChar = '*', DelimiterCount = 1 } : null);
+        }
+
+        public override bool Match(InlineProcessor processor, ref StringSlice slice)
+        {
+            char character = slice.CurrentChar;
+            if (character == '~' && slice.PeekChar(1) == '~' && slice.PeekChar(2) == '~')
+            {
+                return false;
+            }
+
+            if (!base.Match(processor, ref slice))
+            {
+                return false;
+            }
+
+            if (character == '~' && processor.Inline is EmphasisDelimiterInline delimiter)
+            {
+                // GitHub consumes both delimiter runs even if their lengths differ.
+                // Normalize both to one token; literal tildes cannot affect a slug.
+                processor.Inline = new TildeDelimiter(this, tilde, delimiter.DelimiterCount)
+                {
+                    DelimiterCount = 1, Type = delimiter.Type,
+                    Span = delimiter.Span, Line = delimiter.Line, Column = delimiter.Column
+                };
+            }
+            return true;
+        }
+
+        private sealed class TildeDelimiter : EmphasisDelimiterInline
+        {
+            private readonly int originalCount;
+
+            public TildeDelimiter(InlineParser parser, EmphasisDescriptor descriptor, int originalCount)
+                : base(parser, descriptor)
+            {
+                this.originalCount = originalCount;
+            }
+
+            public override string ToLiteral() => new string('~', DelimiterCount == 0 ? 0 : originalCount);
+        }
+    }
+}
+'@
+        $compilerParameters = @{
+            # The bundled assembly can target an earlier .NET runtime than the host.
+            CompilerOptions = '/nowarn:1701,1702'
+            TypeDefinition = $parserSource
+            ReferencedAssemblies = @(
+                [Markdig.Markdown].Assembly.Location
+                'System.Collections.dll'
+                'netstandard.dll'
+            )
+        }
+        Add-Type @compilerParameters
+    }
+
+    $pipelineBuilder = [Markdig.MarkdownPipelineBuilder]::new()
+    $null = [Markdig.MarkdownExtensions]::UseAutoLinks($pipelineBuilder, $null)
+    $emphasisParser = $pipelineBuilder.InlineParsers.Where({ $_ -is [Markdig.Parsers.Inlines.EmphasisInlineParser] })[0]
+    $parserIndex = $pipelineBuilder.InlineParsers.IndexOf($emphasisParser)
+    $pipelineBuilder.InlineParsers[$parserIndex] = [MSX.Docs.GitHubHeadingEmphasisParser]::new()
+    return $pipelineBuilder.Build()
+}
+
 function Get-RenderedHeadingText {
     <#
         .SYNOPSIS
         Get the text a heading renders to, before it is turned into an anchor.
 
         .DESCRIPTION
-        GitHub builds the anchor from the rendered heading, so the Markdown that only
-        affects presentation is resolved first: a link keeps its text and loses its
-        target, inline code keeps its content and loses its backticks, HTML tags and
-        emphasis markers are dropped, and a trailing closing '#' run is removed.
+        PowerShell's bundled Markdig renderer resolves CommonMark with GitHub's
+        autolinks and matching pairs of one or two strikethrough tildes. Generic
+        attributes remain literal. Return the decoded heading text for slug generation.
 
         .EXAMPLE
         Get-RenderedHeadingText -Heading 'See the [guide](x.md) for `npm ci`'
@@ -188,10 +282,12 @@ function Get-RenderedHeadingText {
         [AllowEmptyString()]
         [string] $Heading
     )
-    $text = $Heading -replace '!?\[([^\]]*)\]\([^)]*\)', '$1'
-    $text = $text -replace '<[^>]*>', ''
-    $text = $text -replace '[`*_~]', ''
-    return ($text -replace '\s+#+\s*$', '').Trim()
+    if ($null -eq $script:gitHubHeadingPipeline) {
+        $script:gitHubHeadingPipeline = Get-GitHubHeadingPipeline
+    }
+    $html = [Markdig.Markdown]::ToHtml("# $Heading", $script:gitHubHeadingPipeline)
+    $text = $html -replace '<[^>]*>', ''
+    return [System.Net.WebUtility]::HtmlDecode($text).Trim()
 }
 
 function Get-MarkdownAnchor {
